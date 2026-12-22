@@ -1,12 +1,9 @@
 name: Release
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      version:
-        description: "Stable version X.Y.Z (without v)"
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -16,55 +13,67 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
+  version:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_release: ${{ steps.guard.outputs.should_release }}
+      version: ${{ steps.guard.outputs.version }}
+      tag: ${{ steps.guard.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare plugin.json with published tags
+        id: guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          tags="$RUNNER_TEMP/existing-tags"
+          # Annotated tags resolve to the commit they point at.
+          git for-each-ref 'refs/tags/v*' \
+            --format='%(refname:short) %(if)%(*objectname)%(then)%(*objectname)%(else)%(objectname)%(end)' > "$tags"
+          scripts/release-guard.sh "$(jq -r .version plugin.json)" "$GITHUB_SHA" "$tags" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: version
+    if: needs.version.outputs.should_release == 'true'
     uses: ./.github/workflows/check.yml
 
   release:
-    needs: check
+    needs: [version, check]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     env:
-      VERSION: ${{ inputs.version }}
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.version.outputs.tag }}
+      VERSION: ${{ needs.version.outputs.version }}
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Prepare and publish release
+      - name: Build ZIP and checksums
         shell: bash
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/main
-          test -z "$(git status --porcelain)"
-          base=$(git rev-parse HEAD)
-          git fetch origin main --tags
-          test "$base" = "$(git rev-parse origin/main)" || {
-            echo "::error::main changed since this run started. Start a new run."
-            exit 1
-          }
-          if git show-ref --verify --quiet "refs/tags/v$VERSION"; then
-            echo "::error::Tag v$VERSION already exists."
-            exit 1
+          mkdir -p "$RUNNER_TEMP/release"
+          python3 scripts/package.py build --output "$RUNNER_TEMP/release/andre-marinho-skills-$VERSION.zip"
+          cd "$RUNNER_TEMP/release"
+          sha256sum ./*.zip > SHA256SUMS
+      - name: Tag and publish GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The guard allows an existing tag only when it points at this commit.
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            git push origin "$GITHUB_SHA:refs/tags/$TAG"
           fi
-          python scripts/package.py version "$VERSION"
-          archive="$RUNNER_TEMP/andre-marinho-skills-$VERSION.zip"
-          python scripts/package.py build --output "$archive"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add plugin.json .claude-plugin/plugin.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: release v$VERSION"
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes --draft
           fi
-          git tag -a "v$VERSION" -m "Release v$VERSION"
-          git fetch origin main
-          test "$base" = "$(git rev-parse origin/main)" || {
-            echo "::error::main changed during preparation. Start a new run."
-            exit 1
-          }
-          git push --atomic origin HEAD:refs/heads/main "refs/tags/v$VERSION"
-          gh release create "v$VERSION" "$archive" --verify-tag \
-            --repo "$GITHUB_REPOSITORY" --title "v$VERSION" --generate-notes
+          gh release upload "$TAG" "$RUNNER_TEMP"/release/* --clobber
+          gh release edit "$TAG" --draft=false
