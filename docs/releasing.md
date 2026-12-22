@@ -4,13 +4,15 @@ The GitHub repository serves the skill files and the plugin marketplace. A relea
 
 ## Publish a GitHub release
 
-1. Merge the reviewed changes into `main`.
-2. Open **Actions → Release → Run workflow**, select `main`, and enter a stable version such as `0.1.0`.
-3. The workflow validates the package, synchronizes both plugin manifests, builds the ZIP, commits a version change when needed, pushes the commit and tag atomically, and creates the GitHub Release with the ZIP attached.
+Each push to `main` compares the version in `plugin.json` with the published tags. A push without a version bump publishes nothing.
 
-The portable `plugin.json` is the version source. A lower version or an existing release tag is rejected. Repository rules must allow this workflow's release commit and tag; it does not bypass branch protection. No npm account or third-party registry token is required.
+1. Update both manifests on a branch: `python3 scripts/package.py version 0.2.0`.
+2. Open a pull request, such as `chore: release version 0.2.0`, and merge it into `main`.
+3. **Release** runs the full check, builds the ZIP, tags the merged commit, uploads the ZIP and `SHA256SUMS` to a draft, and publishes the GitHub Release.
 
-If the tag was pushed but creating the Release failed, use the tagged revision to rebuild the ZIP and finish the Release with `gh release create --verify-tag`. Re-running the version workflow with an existing tag intentionally stops; do not bump again just to repair the missing Release.
+The portable `plugin.json` is the version source. The workflow rejects a version older than the latest tag. It pushes a tag but never commits to `main`, so `main` can require pull requests and checks. No npm account or third-party registry token is required.
+
+If a release fails, open the failed run in GitHub Actions and rerun its failed jobs. A retry is safe while the tag points to the same commit. If `main` has moved on, a new run treats that tag as published and skips it, so rerun the original run instead. Do not move published tags.
 
 ## Build locally
 
@@ -20,13 +22,7 @@ Run these commands from the repository checkout. Build the current version witho
 python3 scripts/package.py build --output /tmp/andre-marinho-skills.zip
 ```
 
-To prepare a version change locally:
-
-```sh
-python3 scripts/package.py version 0.2.0
-```
-
-Review both manifest changes before committing. The full checks need the tools listed in `scripts/requirements.txt` and Claude Code; the build and operational smoke check use Python's standard library:
+The full checks need the tools listed in `scripts/requirements.txt` and Claude Code; the build and operational smoke check use Python's standard library:
 
 ```sh
 curl --fail --silent --show-error --location \
@@ -34,6 +30,7 @@ curl --fail --silent --show-error --location \
   --output /tmp/agent-plugin.schema.json
 python3 scripts/check.py --schema /tmp/agent-plugin.schema.json
 python3 scripts/test_package.py
+scripts/release-guard_test.sh
 ```
 
 The CI workflow installs the validation tools and runs the same checks. A ZIP validates packaging; it does not establish that every skill makes the right decision on every task.
