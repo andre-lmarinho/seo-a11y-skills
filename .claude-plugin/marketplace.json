@@ -7,11 +7,14 @@
   },
   "plugins": [
     {
-      "name": "andre-marinho-skills",
+      "name": "seo-a11y-skills",
       "source": "./",
-      "description": "Technical SEO, search content review, and web accessibility skills.",
+      "description": "Review technical SEO, AI search access, search-facing content, and web accessibility, with evidence for each finding.",
       "category": "development"
     }
   ],
-  "description": "Technical SEO, search content review, and web accessibility skills."
+  "description": "Review technical SEO, AI search access, search-facing content, and web accessibility, with evidence for each finding.",
+  "renames": {
+    "andre-marinho-skills": "seo-a11y-skills"
+  }
 }

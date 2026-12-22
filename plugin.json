@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "andre-marinho-skills",
-  "version": "0.2.0",
-  "description": "Technical SEO, search content review, and web accessibility skills.",
+  "name": "seo-a11y-skills",
+  "version": "0.2.1",
+  "description": "Review technical SEO, AI search access, search-facing content, and web accessibility, with evidence for each finding.",
   "author": {
     "name": "Andre Marinho",
     "url": "https://github.com/andre-lmarinho"
@@ -12,7 +12,11 @@
   "license": "MIT",
   "keywords": [
     "seo",
+    "technical-seo",
+    "ai-search",
     "geo",
-    "accessibility"
+    "content-review",
+    "accessibility",
+    "wcag"
   ]
 }

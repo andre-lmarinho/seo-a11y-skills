@@ -1,6 +1,6 @@
 ---
 name: search-content-review
-description: Review or edit search-facing text and plan topic coverage or third-party presence for SEO and AI search (GEO/AEO). Use for content audits, unsupported claims, rewrites, query fan-out, content networks, passages, semantic triples, outbound links, brand mentions, citation sources, listicles, and press syndication. Use technical-seo for crawling, routes, metadata implementation, and schemas.
+description: Review or edit website text and plan topic coverage or third-party presence for SEO and AI search (GEO/AEO). Use for content audits, claims that need proof, rewrites, overlapping or duplicate posts, AI answers that misdescribe or omit a brand, query fan-out, content networks, passages, semantic triples, outbound links, brand mentions, listicles, and press syndication. Use technical-seo for crawling, routes, metadata implementation, and schemas.
 ---
 
 # Search content review
@@ -15,9 +15,9 @@ Keep edits within the requested scope. Private preferences and conversation cont
 
 ## 2. Inspect meaning and evidence
 
-Before a platform-specific SEO/GEO recommendation, check its row in [SOURCES.md](SOURCES.md); the update history there is for maintainers. Follow the relevant source's scope and current status; Google and Microsoft's advice is not one universal retrieval specification.
+Before a platform-specific SEO/GEO recommendation, check its row in [SOURCES.md](SOURCES.md). Follow the relevant source's scope and current status; Google and Microsoft's advice is not one universal retrieval specification.
 
-Read the reference that matches the task; a copy edit may need neither, a single-page audit usually needs the first, and a whole-site AI-search audit needs both:
+Read the reference that matches the task; a copy edit may need neither, a single-page audit usually needs the first, and a whole-site AI-search audit needs both. A wish to be cited does not by itself call for the second; read it when other sites, or how assistants answer today, are part of the work. Do recommend confirming that the assistant's search crawler can reach the page, which technical-seo covers:
 
 - [TOPIC-COVERAGE.md](TOPIC-COVERAGE.md): query fan-out, semantic content networks, passages, semantic triples, and outbound links on the site's own pages.
 - [OFF-SITE.md](OFF-SITE.md): AI-answer baselines, citation seed sites, non-branded and unlinked mentions, third-party listicles, and press syndication.
@@ -31,7 +31,7 @@ For each substantive section, ask:
 - **Purpose:** what question, decision, or necessary context does it serve? Does it add evidence, an explanation, a distinction, or useful navigation? A missing keyword does not make a section useless.
 - **Identity:** can the reader tell which person, project, system, or version a statement concerns? Resolve ambiguous pronouns and inconsistent names only where they impede understanding; preserve natural language.
 - **Claim:** what is asserted, by whom, under which conditions? Distinguish observed results, benchmarks, estimates, opinions, and intended behavior. Keep units, baseline, measurement conditions, and limits near the claim when relevant. Distinguish relative change from percentage points, and time saved from speed gained. Check that the named cause is what was measured.
-- **Support:** do the supplied code, results, examples, or cited primary sources establish that claim? Verify technical assertions against available evidence. Flag gaps rather than inventing metrics, credentials, citations, authorship, or certainty.
+- **Support:** do the supplied code, results, examples, or cited primary sources establish that claim? Verify technical assertions against available evidence. Check that the evidence itself is plausible: a total that does not add up or a result that contradicts its own conditions needs an answer from the owner, and suggested copy should not rely on that figure until then. Flag gaps rather than inventing metrics, credentials, citations, authorship, or certainty.
 - **Contribution:** does the page offer a useful answer or first-hand explanation beyond interchangeable summaries? Show the actual decision, consequence, or evidence. Not every paragraph needs a novel fact; transitions and explanations can earn their place.
 
 If asked to compare against search results, inspect current results and sources for the named query and locale. Describe that sample; otherwise evaluate the text without claiming a competitive gap.

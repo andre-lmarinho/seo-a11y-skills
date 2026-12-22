@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/release"
-          python3 scripts/package.py build --output "$RUNNER_TEMP/release/andre-marinho-skills-$VERSION.zip"
+          python3 scripts/package.py build --output "$RUNNER_TEMP/release/seo-a11y-skills-$VERSION.zip"
           cd "$RUNNER_TEMP/release"
           sha256sum ./*.zip > SHA256SUMS
       - name: Tag and publish GitHub Release

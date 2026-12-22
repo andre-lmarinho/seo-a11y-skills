@@ -7,6 +7,7 @@ Checked **2026-10-15**, except rows dated otherwise. These are provider-specific
 | Source | Use |
 | --- | --- |
 | [Technical requirements](https://developers.google.com/search/docs/essentials/technical) | Public access, successful responses, indexable content; eligibility does not guarantee indexing. |
+| [robots.txt specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) | Checked 2026-12-22. Only the most specific matching user-agent group applies; other groups are ignored. |
 | [Robots meta and snippet controls](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) | `noindex`, `nosnippet`, `max-snippet`, `data-nosnippet`, and `X-Robots-Tag`; directives require crawl access. |
 | [Canonicalization methods](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) | Consistent canonical signals and HTTP canonical headers for supported non-HTML documents. |
 | [JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) | Crawling/rendering/indexing distinctions; inspect output rather than banning client rendering. |
@@ -70,15 +71,3 @@ Checked **2026-12-22**.
 | [Next.js: generateMetadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) | Framework documentation. Metadata inheritance, file conventions, and streamed metadata handling for HTML-limited bots. Use only for a matching installed framework/version. |
 
 Access notes for this review: the [legacy X large-image-card documentation](https://developer.x.com/en/docs/x-for-websites/cards/overview/summary-card-with-large-image) redirected to a general overview; the corresponding `docs.x.com/x-for-websites/cards/overview/summary-card-with-large-image` URL was inaccessible. No current X-specific byte/format limit was verified, so the skill does not freeze one. Obtain the target platform's current requirements and actual preview before claiming compatibility. Some raw HTTP fetches of Mintlify/Cloudflare returned 403 while their official documentation was readable through browsing; those failed requests do not establish general agent access.
-
-## Decision-rule update — 2026-10-15
-
-Added conditional references because the initial workflow named agent formats and media without enough selection or verification criteria. The revision now distinguishes per-page coverage, full-context export, broader discovery, and API use; requires body/cache/publication checks; and separates browser images from consumer-tested social previews. The full-export acceptance checks, portfolio candidates, common image canvas, and cost/benefit decisions are engineering heuristics informed by these sources, not provider ranking rules. Sources were checked for the scope recorded in each row; examples demonstrate implementation, not a visibility uplift.
-
-## Image reuse clarification — 2026-10-16
-
-Rechecked [Open Graph structured properties](https://ogp.me/#structured) and [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata). They support image URLs and descriptive metadata without requiring a generated card. MEDIA.md now prioritizes suitable existing images and separates metadata repairs, format fallbacks, and editorial redesigns. This selection rule is an engineering heuristic; no new consumer compatibility was verified.
-
-## Structured data and entity update — 2026-12-22
-
-Added STRUCTURED-DATA.md because one bullet did not say how to choose a type, verify an identity link, or handle "entity stacking". The `@id` home, `sameAs` opening check, and rejection of interlinked thin profiles are engineering heuristics informed by the sources above. Added the Search generative AI control because Google now lists inclusion as a condition for its generative AI features. A trial audit of a live portfolio on the same date showed that identical repeated `@id` definitions should not be reported as defects, and added checks for blocked `sameAs` targets, shared names, and links lost in Markdown copies.
