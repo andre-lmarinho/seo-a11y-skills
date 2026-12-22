@@ -9,6 +9,7 @@ Identify the intended consumer and task: search inclusion, user-requested page r
 - OpenAI documents separate controls for OAI-SearchBot, ChatGPT-User, and GPTBot. User-triggered retrieval does not have identical robots semantics to automatic search crawling.
 - Anthropic distinguishes Claude-SearchBot, Claude-User, and ClaudeBot. Do not copy OpenAI's retrieval-policy assumptions to Anthropic.
 - Googlebot and Google-Extended serve different purposes; Google-Extended is not the Google Search indexing control.
+- Google's Search generative AI control in Search Console decides whether a property can appear in or ground AI Overviews and AI Mode. Properties are included by default and can inherit a parent's exclusion. It is separate from Google-Extended, training, and ordinary Search ranking. Read the setting before diagnosing absence from those features; change it only when asked.
 
 Reopen the provider's documentation before changing rules or IP allowlists. Inspect robots, meta/HTTP directives, redirects, assets, CDN challenges, and rate limits together. A request carrying a bot's user-agent tests routing only; verify actual bot access through the provider's published verification method or trusted logs. Do not broadly disable WAF rules or allow training merely to enable search.
 
@@ -58,7 +59,7 @@ Defer when no broad-context task exists, the target client truncates it, or main
 
 ## Verify the representations
 
-Use GET, not HEAD alone, for every introduced format and representative existing family. Confirm status, MIME/encoding, actual body, discoverable links, working examples, and source fidelity. Markdown should be served as Markdown, not a 200 HTML wrapper. Treat canonical relationships as signals whose search-engine support must be checked for that format.
+Use GET, not HEAD alone, for every introduced format and representative existing family. Confirm status, MIME/encoding, actual body, discoverable links, working examples, and source fidelity. Compare the links with the HTML page, including those rendered outside the article body, such as a header button to the live product. Markdown should be served as Markdown, not a 200 HTML wrapper. Treat canonical relationships as signals whose search-engine support must be checked for that format.
 
 For `Accept: text/markdown` negotiation, test HTML, Markdown, and the default request through the deployed CDN in alternating order after cache warming. Check `Vary: Accept`, actual cache-key separation, validators, and preservation of other varying headers. The header alone does not establish correct CDN behavior. Separate URLs may be simpler when cache variants cannot be controlled. Verify the same issue for negotiated image formats.
 
