@@ -19,6 +19,7 @@ Inspect the existing components and test setup first. Reuse native HTML or a wor
 
 Read the relevant sections of [CHECKS.md](CHECKS.md) for the actual controls and content. Consult [SOURCES.md](SOURCES.md) when interpreting a criterion, checking an exception, or planning a full audit. These checks are a starting point, not the complete standard.
 
+- When only source is available, report a failure if the code settles the outcome, such as a click-only `div` or an icon button with no name. Report what depends on layout, browser, or assistive technology as likely, with the check that would decide it.
 - Trace source to the rendered behavior, including loading, empty, error, success, disabled, and open states that exist in the affected journey.
 - Use the project's available scanner for leads, then verify applicable findings. A clean axe/Lighthouse result covers only the rules and states exercised.
 - Exercise keyboard behavior and inspect computed names, roles, states, and reading order. An accessibility-tree snapshot is not evidence of what a real screen reader announced.
@@ -29,7 +30,7 @@ For a full audit, apply WCAG-EM: define the product boundary, inventory views/te
 
 ## 3. Decide without inventing certainty
 
-For each in-scope check, distinguish:
+For each in-scope check, decide between these outcomes. They guide the judgment; the output section says which ones to report:
 
 - **Pass:** the method established the expected outcome for the named surface and state.
 - **Fail:** reproducible evidence establishes an unmet requirement; check its applicability and exceptions first.
@@ -48,4 +49,4 @@ Repeat the failing journey and affected states after the change. Add a focused r
 
 Lead with findings ordered by blocked tasks and user impact, not criterion level or scanner score. For each: location/state, reproduction and observed barrier, applicable criterion and source, smallest correction, and verification status. Group repeated defects by shared cause.
 
-State scope, methods/environments used, and material untested areas once. For a component review, group findings with the same correction; omit routine passes and inapplicable checks unless coverage was requested. Avoid repeating evidence limits in every paragraph. Include a coverage matrix only when the audit warrants it. Never turn a score, source review, simulated AT, or sampled review into a claim of WCAG or legal compliance.
+State scope, methods/environments used, and material untested areas once. For a component review, group findings with the same correction; omit routine passes and inapplicable checks unless coverage was requested. Mention a pass that looks like a failure, such as a small target saved by its spacing, when that prevents a needless fix. Avoid repeating evidence limits in every paragraph. Include a coverage matrix only when the audit warrants it. Never turn a score, source review, simulated AT, or sampled review into a claim of WCAG or legal compliance.

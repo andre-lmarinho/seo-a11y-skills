@@ -52,6 +52,10 @@ A triple is subject, predicate, object: *Plan Pro — includes — SSO*. RDF def
 
 Then edit the unclear sentences in natural language. Do not publish the list of triples or flatten the prose into it.
 
+## FAQs
+
+An FAQ earns its place when real readers keep asking questions the page does not answer and that do not fit its main flow. Use questions from support, sales, or search data, and label guesses. If the answers only repeat the page, improve the page instead. No provider guidance checked makes an FAQ or its markup a condition for AI citations.
+
 ## Outbound links
 
 Links to other sites let a reader verify and continue. For each one, ask what claim or task it supports.

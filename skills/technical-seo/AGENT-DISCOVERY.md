@@ -4,7 +4,7 @@ Read for agent-access work, machine-readable formats, and whole-site audits. Sou
 
 ## Access before formats
 
-Identify the intended consumer and task: search inclusion, user-requested page reading, or bulk context for a coding/research assistant. Preserve the site's existing training policy.
+Identify the intended consumer and task: search inclusion, user-requested page reading, or bulk context for a coding/research assistant. Preserve the site's existing training policy. If its stated intent is broader than the rules, such as a general opt-out that names one bot, report the gap and ask; do not extend the block yourself.
 
 - OpenAI documents separate controls for OAI-SearchBot, ChatGPT-User, and GPTBot. User-triggered retrieval does not have identical robots semantics to automatic search crawling.
 - Anthropic distinguishes Claude-SearchBot, Claude-User, and ClaudeBot. Do not copy OpenAI's retrieval-policy assumptions to Anthropic.

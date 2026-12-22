@@ -43,15 +43,3 @@ Baseline checked: 2026-10-15; affected references rechecked: 2026-10-17. The ski
 Recheck the affected source when a criterion interpretation changes, a W3C Recommendation or methodology is revised, a relevant browser/AT interaction changes, or an evaluation exposes a wrong finding. Check the source's current status, linked errata, and changed definitions before updating a summary; do not promote drafts silently.
 
 Update the date and affected checks together, then rerun a focused case demonstrating the distinction. Use URLs and short paraphrases rather than importing specifications into the skill. Add a reference only when it resolves a recurring decision.
-
-## Review update — 2026-10-16
-
-Rechecked the affected WCAG 2.2 criteria and Understanding guidance for sensory instructions, images of text, page discovery, navigation consistency, language, input purposes, and media alternatives. CHECKS.md now makes their applicability and key exceptions explicit. This improves practical selection; criterion-number coverage does not establish test coverage or conformance.
-
-WCAG-EM 2.0, WCAG 3.0, and AccName 1.2 publication statuses/dates were confirmed. Canonical WCAG-EM and WCAG 3.0 links were normalized; the older aliases still returned the expected documents when checked. ARIA in HTML, the Page Regions tutorial, and HTML-AAM were checked to distinguish authoring rules, informative techniques, and draft mappings. The interface description now names audit work explicitly; it is a display label, not the skill-dispatch description.
-
-A complementary A11Y Project review prompted explicit checks for hidden focus stops, table-header associations, and shared form questions. These were verified against W3C ACT and WAI guidance; the checklist remains a secondary discovery aid rather than the authority for a WCAG failure.
-
-## Review update — 2026-10-17
-
-A site audit's scanner flagged an overflowing code block without an explicit focus target. Chromium 149 supplied native focus; other browsers were not tested, so no browser-specific keyboard failure was established. Rechecked ACT 0ssw9k's applicability, focus expectation, exceptions, and support notes, MDN's overflow guidance, and Shiki's documented focusable `pre` output. CHECKS.md now calls for Tab and arrow-key testing and visible focus, separates observed behavior from untested support, and allows a simple focus fallback for code that may overflow. That tradeoff does not require dynamic overflow tracking or justify tab stops and roles on arbitrary content.

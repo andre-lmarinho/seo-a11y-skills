@@ -20,7 +20,7 @@ Criteria: [2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.
 
 ## Names, structure, and non-text content
 
-Inspect computed names, roles, values, relationships, and states in the rendered accessibility tree, including changes after interaction. Meaningful visible labels should be represented in accessible names; `aria-label` can override useful visible text. Prefer existing visible text over a second, drifting label.
+Inspect computed names, roles, values, relationships, and states in the rendered accessibility tree, including changes after interaction. Meaningful visible labels should be represented in accessible names; `aria-label` can override useful visible text. Prefer existing visible text over a second, drifting label. A placeholder may supply a name but disappears on input, so it does not replace a persistent visible label. WAI's [form instructions](https://www.w3.org/WAI/tutorials/forms/instructions/) say so, but 3.3.2 allows a purpose made clear by context; report a placeholder-only field as a recommendation unless its purpose or required input becomes unclear. `aria-describedby` can expose text that is visually hidden; reference an error only while it applies.
 
 Check headings, reading sequence, lists, landmarks, tables when present, link purpose in context, and page titles. Do not invent a WCAG rule requiring exactly one H1 or an ARIA label on every element. For images, decide their purpose: decorative images may have empty alternatives; informative images need equivalent information; functional images need the action/destination. Complex charts may need a nearby explanation or data, not an enormous alt string.
 

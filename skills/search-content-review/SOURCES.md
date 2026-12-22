@@ -19,7 +19,7 @@ Checked **2026-12-22**.
 | Primary source | Status and use |
 | --- | --- |
 | [Google: attribution in generative AI features](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality) | Provider documentation. Related searches, grounding, and link selection; important information in text, clear sourcing, accurate dates. Google only. |
-| [OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search) | Provider documentation. ChatGPT may rewrite a request into one or more targeted queries and send further ones. Does not describe a selection formula. |
+| [OpenAI: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search) | Provider documentation. ChatGPT may rewrite a request into one or more targeted queries and send further ones. Inclusion requires allowing OAI-SearchBot and its published IP addresses at the host or CDN; placement is not guaranteed. Does not describe a selection formula. |
 | [Google: spam policies](https://developers.google.com/search/docs/essentials/spam-policies) | Provider policy, updated 2026-11-23. Covers manipulation of generative AI responses, scaled content, link spam including distributed releases, site reputation, and automated queries. |
 | [Google: qualifying outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) | Provider guidance. `sponsored`, `ugc`, and `nofollow`; ordinary links need no qualifier. |
 | [Google: canonicalization troubleshooting](https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting) | Provider guidance. Canonical is not recommended for syndication partners; blocking indexing of the copy is described as most effective. |
@@ -45,12 +45,6 @@ Checked **2026-12-22**. These inform experiments; none establishes a ranking fac
 | [Cifuentes, October 2026](https://thesearchspot.substack.com/p/what-93968-ai-answers-said-about) | Five B2B SaaS clients. Answers citing a vendor's own list omitted that vendor 54.6% of the time, yet named it more often than answers without the citation. The author states that this is association. |
 
 "Semantic content network" follows [Gübür's presentation](https://speakerdeck.com/ktgubur/semantic-content-networks-ranking-websites-on-google-with-semantic-seo); it and "citation seed site" are practitioner terms with no provider definition found. A [Search Engine Land report](https://searchengineland.com/google-ai-overviews-cite-self-serving-listicles-recommend-competitors-480573) on self-promotional lists returned HTTP 403, so its figures are not used.
-
-## Decision-rule update — 2026-12-22
-
-An audit found that the skill checked isolated passages but did not cover fan-out, content networks, outbound links, semantic triples, mentions, seed sources, listicles, or syndication. TOPIC-COVERAGE.md and OFF-SITE.md add them as review procedures. Public skills were read for gaps, mainly [ai-seo](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo), [claude-seo](https://github.com/AgriciDaniel/claude-seo), and [geo-skills](https://github.com/TheSmokeDev/geo-skills); the distinction between citation and recommendation, consistency of facts across surfaces, and stable prompt sets were adapted and rewritten. Fixed answer lengths, projected percentage gains, and page-per-variant tactics were not adopted because the sources above do not support them.
-
-Trial audits of a portfolio, a documentation page, and fictional product copy on the same date led to clearer reference routing and to checks for dropped conditions, section anchors, relative figures, and owner-controlled sites. These are editorial heuristics.
 
 ## Keeping recommendations current
 
