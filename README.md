@@ -1,4 +1,4 @@
-# Web discovery and accessibility skills
+# SEO & Accessibility Skills
 
 Three skills help review public site behavior, search-facing content, and web interactions. Use the examples below to choose the right skill.
 
