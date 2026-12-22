@@ -1,6 +1,6 @@
 {
   "name": "andre-marinho-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Technical SEO, search content review, and web accessibility skills.",
   "author": {
     "name": "Andre Marinho",
@@ -9,5 +9,9 @@
   "homepage": "https://github.com/andre-lmarinho/seo-a11y-skills",
   "repository": "https://github.com/andre-lmarinho/seo-a11y-skills",
   "license": "MIT",
-  "keywords": ["seo", "geo", "accessibility"]
+  "keywords": [
+    "seo",
+    "geo",
+    "accessibility"
+  ]
 }
