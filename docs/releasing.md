@@ -43,7 +43,7 @@ The CI workflow installs the validation tools and runs the same checks. A ZIP va
 | Channel | Distribution and updates |
 | --- | --- |
 | Skills CLI | Installs directly from GitHub. Users run `npx skills@latest update` to update installed skills. |
-| Own plugin marketplace | Users add `andre-lmarinho/skills` and install `andre-marinho-skills@andre-lmarinho`. Claude checks the plugin version for updates; auto-update for an added marketplace is opt-in. Other clients manage refresh according to their own behavior. |
+| Own plugin marketplace | Users add `andre-lmarinho/seo-a11y-skills` and install `andre-marinho-skills@andre-lmarinho`. Claude checks the plugin version for updates; auto-update for an added marketplace is opt-in. Other clients manage refresh according to their own behavior. |
 | skills.sh directory | The Skills CLI reports genuine public-repository installs through its telemetry. A compatible repository does not guarantee directory indexing or a particular listing date. Do not generate fake installs in CI. |
 | Public ChatGPT/Codex directory | Upload the release ZIP using a verified developer identity, resolve the portal checks, submit for review, and publish the approved version. Changes to skills or package metadata require a new ZIP. |
 | Anthropic directory | Submit through Anthropic's developer portal with an eligible account and complete its review. This is separate from adding a GitHub marketplace and from `claude-plugins-official`. |

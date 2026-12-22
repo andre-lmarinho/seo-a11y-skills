@@ -1,4 +1,4 @@
-# Web discovery and accessibility skills
+# SEO & Accessibility Skills
 
 Three skills help review public site behavior, search-facing content, and web interactions. Use the examples below to choose the right skill.
 
@@ -79,13 +79,13 @@ Use the Skills CLI to select individual skills, or install the collection as a n
 From your project directory:
 
 ```sh
-npx skills@latest add andre-lmarinho/skills
+npx skills@latest add andre-lmarinho/seo-a11y-skills
 ```
 
 Choose your agent and the skills you want. To install one skill:
 
 ```sh
-npx skills@latest add andre-lmarinho/skills --skill technical-seo
+npx skills@latest add andre-lmarinho/seo-a11y-skills --skill technical-seo
 ```
 
 Add `--global` to make the selected skills available across projects. The installer lists supported agents and installation destinations. Check for existing skills with the same names before replacing them.
@@ -99,7 +99,7 @@ npx skills@latest update
 ### Claude Code plugin
 
 ```sh
-claude plugin marketplace add andre-lmarinho/skills
+claude plugin marketplace add andre-lmarinho/seo-a11y-skills
 claude plugin install andre-marinho-skills@andre-lmarinho
 ```
 
@@ -108,7 +108,7 @@ Update with `claude plugin update andre-marinho-skills@andre-lmarinho`. Claude t
 ### Codex plugin
 
 ```sh
-codex plugin marketplace add andre-lmarinho/skills
+codex plugin marketplace add andre-lmarinho/seo-a11y-skills
 codex plugin add andre-marinho-skills@andre-lmarinho
 ```
 
