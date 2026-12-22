@@ -4,11 +4,28 @@ Three skills help review public site behavior, search-facing content, and web in
 
 ## Choose a skill
 
-| Skill                                                          | Use it for                                                                                                                             | Verified case                                                                                                                                      |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [technical-seo](skills/technical-seo/SKILL.md)                 | Crawl access, public responses, URLs, metadata, social cards, and discovery formats. Use this when the issue is in the delivered site. | On Nov 22, 2026, `andremarinho.me/projects/turistar/index.md` returned HTTP 200 as Markdown and included a canonical `Link` header.                |
-| [search-content-review](skills/search-content-review/SKILL.md) | Whether search-facing claims are useful, clear, and supported by evidence. Use technical-seo for routes and rendered output.           | The `typed-svg-sprite` README reports 6.45% less gzip JavaScript but 1.73% more first-visit bytes, and warns against a general loading-time claim. |
-| [web-accessibility](skills/web-accessibility/SKILL.md)         | Whether people can complete web interactions with keyboard and assistive technology.                                                   | In `ui-components-library/feature-carousel`, cards are `div` elements and dots are `span` elements. The source binds click handlers to both.       |
+| Skill                                                          | Use it for                                                                                                                                                                         | Verified case                                                                                                                                      |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [technical-seo](skills/technical-seo/SKILL.md)                 | Crawl access, public responses, URLs, metadata, structured data, entity identity, social cards, and discovery formats. Use this when the issue is in the delivered site.           | On Nov 22, 2026, `andremarinho.me/projects/turistar/index.md` returned HTTP 200 as Markdown and included a canonical `Link` header.                |
+| [search-content-review](skills/search-content-review/SKILL.md) | Whether search-facing claims are useful, clear, and supported; topic coverage across pages; and presence in third-party sources. Use technical-seo for routes and rendered output. | The `typed-svg-sprite` README reports 6.45% less gzip JavaScript but 1.73% more first-visit bytes, and warns against a general loading-time claim. |
+| [web-accessibility](skills/web-accessibility/SKILL.md)         | Whether people can complete web interactions with keyboard and assistive technology.                                                                                               | In `ui-components-library/feature-carousel`, cards are `div` elements and dots are `span` elements. The source binds click handlers to both.       |
+
+### AI search topics
+
+The skills treat these as work to examine, with the evidence and limits stated. They do not present them as confirmed ranking factors.
+
+| Topic | Reference |
+| --- | --- |
+| Query fan-out, semantic content networks, passages, semantic triples, outbound links | [Topic coverage](skills/search-content-review/TOPIC-COVERAGE.md) |
+| Non-branded mentions, citation seed sites, third-party listicles, press syndication | [Off-site presence](skills/search-content-review/OFF-SITE.md) |
+| Schema optimization, entity stacking | [Structured data and entities](skills/technical-seo/STRUCTURED-DATA.md) |
+| Crawler access, AI feature controls, `llms.txt`, Markdown | [Agent discovery](skills/technical-seo/AGENT-DISCOVERY.md) |
+
+```text
+Use search-content-review to map the questions behind "best CRM for clinics".
+Show which of our pages answers each one and which need independent sources.
+Label inferred queries, and do not propose a page for every variant.
+```
 
 ## Real cases
 
@@ -123,7 +140,7 @@ Ask your agent in plain language, or invoke a skill explicitly. For a Skills CLI
 Each skill keeps a source ledger. It lists primary references, their authority and scope, review dates, and reasons to revisit them:
 
 - [Technical SEO sources](skills/technical-seo/SOURCES.md): search-provider documentation, crawler controls, protocols, and discovery proposals.
-- [Content review sources](skills/search-content-review/SOURCES.md): Google and Microsoft guidance, with provider-specific boundaries.
+- [Content review sources](skills/search-content-review/SOURCES.md): Google, Microsoft, and OpenAI guidance, plus dated studies with their limits.
 - [Accessibility sources](skills/web-accessibility/SOURCES.md): W3C standards, WAI evaluation guidance, and implementation patterns.
 
 Normative requirements, provider guidance, community proposals, and local review heuristics remain distinct. Update the affected instruction and source record when guidance changes.

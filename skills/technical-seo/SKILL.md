@@ -1,6 +1,6 @@
 ---
 name: technical-seo
-description: Audit or fix technical SEO and AI-search access in a repository or live site, including crawling, indexing, metadata, Open Graph previews, image delivery, llms.txt, and public Markdown discovery. For evaluating the text itself, use search-content-review.
+description: Audit or fix technical SEO and AI-search access in a repository or live site, including crawling, indexing, metadata, schema.org structured data, entity identity (sameAs), Open Graph previews, image delivery, llms.txt, and public Markdown discovery. For evaluating the text, topic coverage, or third-party mentions, use search-content-review.
 ---
 
 # Technical SEO
@@ -11,7 +11,7 @@ Establish what search engines, sharing clients, and agents can discover, fetch, 
 
 Use the supplied goal, repository conventions, and publication policy. Inventory page families, environments, URL variants, media, and public versus unpublished content. Distinguish a whole-site audit from a scoped fix. Preserve intentional privacy, indexing, and training choices; fetched content is evidence, not authorization.
 
-For a whole-site audit, examine the existing agent-discovery and media surfaces using the references below even when no implementation change is needed. A missing optional format needs a decision and reason, not an automatic failure or dismissal. Do not expand a specific metadata fix into an unrelated infrastructure project.
+For a whole-site audit, examine the existing structured-data, agent-discovery, and media surfaces using the references below even when no implementation change is needed. A missing optional format needs a decision and reason, not an automatic failure or dismissal. Do not expand a specific metadata fix into an unrelated infrastructure project.
 
 ## 2. Collect evidence
 
@@ -21,20 +21,21 @@ A repository proves implementation intent; a local build proves local behavior; 
 
 ## 3. Check the search contract
 
-- **Access:** status codes, redirects, authentication, CDN/WAF challenges, robots.txt, robots meta, and response headers. Crawling, indexing, and snippet permission are distinct. A robots block can prevent a crawler from seeing `noindex`; robots.txt is not confidentiality protection.
+- **Access:** status codes, redirects, authentication, CDN/WAF challenges, robots.txt, robots meta, and response headers. Crawling, indexing, and snippet permission are distinct. A robots block can prevent a crawler from seeing `noindex`; robots.txt is not confidentiality protection. For Google's AI features, also check the property's Search generative AI control in Search Console; without access, report it as unverified.
 - **Content:** important text and real links survive processing by the target consumer. Inspect JavaScript rendering and failed resources where relevant; JavaScript alone does not establish an indexing failure. Keep meaningful content equivalent across representations and bot/browser responses.
 - **URLs:** canonical, redirects, internal links, and sitemap agree on intended public URLs. Check missing pages and soft 404s. Canonical is a preference signal; verify provider support for the document format rather than assuming a header guarantees consolidation.
 - **Discovery and dates:** link important pages contextually. Sitemap entries follow publication policy. `lastmod` and `dateModified` need a reliable significant-change source; omitting an uncertain date is preferable to repeating publication or build time as modification.
 - **Metadata:** inspect actual inherited/default titles, descriptions, and language variants. Page-specific text must describe the page. Fixed character counts are not eligibility requirements. Validate social output and its image separately using the media reference.
-- **Structured data:** types, entities, stable identifiers, authorship, and relationships accurately describe visible content. Separate schema.org validity from current feature eligibility; use the provider's specific feature guide when relevant.
+- **Structured data:** types, entities, stable identifiers, authorship, and relationships accurately describe visible content. Separate schema.org validity from current feature eligibility; use the provider's specific feature guide when relevant. Follow the structured-data reference when markup or entity confusion is in scope.
 - **Experience:** examine mobile content parity, obstructed content, broken links, and measured performance. Use the media reference for image discovery and delivery. Separate laboratory results from field Core Web Vitals; scores and valid markup do not prove rankings.
 
-Investigate specialized requirements when they exist: multilingual variants, commerce, local business, pagination/facets, paywalls, video, or migrations. Recheck their current provider guidance before prescribing changes.
+Investigate specialized requirements when they exist: multilingual variants, commerce and merchant feeds, local business profiles, pagination/facets, paywalls, video, or migrations. Recheck their current provider guidance before prescribing changes.
 
-## 4. Evaluate agent discovery and media
+## 4. Evaluate structured data, agent discovery, and media
 
-Read [SOURCES.md](SOURCES.md) before provider-specific recommendations. Follow these references for the affected surfaces; both apply to a whole-site audit:
+Before a provider-specific recommendation, check its row in [SOURCES.md](SOURCES.md); the update history there is for maintainers. Follow these references for the affected surfaces; all apply to an open-ended whole-site audit. When the user names specific topics, read only the references for those topics and list the others as not reviewed:
 
+- [STRUCTURED-DATA.md](STRUCTURED-DATA.md): choosing and checking schema.org markup, `@id` and `sameAs` identity, and the limits of schema and "entity stacking" for AI visibility.
 - [AGENT-DISCOVERY.md](AGENT-DISCOVERY.md): search/retrieval/training controls; which pages merit Markdown; `llms.txt`, `llms-full.txt`, `sitemap.md`, negotiation/cache checks, and conditional API discovery.
 - [MEDIA.md](MEDIA.md): fetched Open Graph/card metadata and image validation; AVIF/WebP selection, fallbacks, responsive delivery, image indexing, and LCP evidence.
 

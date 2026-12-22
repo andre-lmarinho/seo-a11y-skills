@@ -1,6 +1,6 @@
 # Sources
 
-Checked **2026-10-15**. These are provider-specific requirements or guidance, not a universal GEO standard. Reopen the relevant primary source before changing crawler policy, claiming feature eligibility, or relying on a provider behavior that may have changed. If it is inaccessible, report that limit and preserve existing policy.
+Checked **2026-10-15**, except rows dated otherwise. These are provider-specific requirements or guidance, not a universal GEO standard. Reopen the relevant primary source before changing crawler policy, claiming feature eligibility, or relying on a provider behavior that may have changed. If it is inaccessible, report that limit and preserve existing policy.
 
 ## Google Search documentation
 
@@ -14,6 +14,11 @@ Checked **2026-10-15**. These are provider-specific requirements or guidance, no
 | [Sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) | Canonical public URLs and truthful significant-change dates. A sitemap is a hint. |
 | [Title links](https://developers.google.com/search/docs/appearance/title-link) and [snippets](https://developers.google.com/search/docs/appearance/snippet) | Descriptive page-specific metadata; presentation can be rewritten or truncated. |
 | [Structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) | Markup must match visible content; validation and rich-result eligibility are distinct. Check the current specific feature guide before adding a type. |
+| [Structured data introduction](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) and [search gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) | Checked 2026-12-22. Required versus recommended properties, preference for fewer complete and accurate ones, and currently supported features. |
+| [Organization structured data](https://developers.google.com/search/docs/appearance/structured-data/organization) | Checked 2026-12-22. Placement on the home or about page, disambiguation, specific subtypes, and `sameAs` as a page on another site about the organization. |
+| [Review snippets](https://developers.google.com/search/docs/appearance/structured-data/review-snippet) | Checked 2026-12-22. User-sourced ratings, no aggregation from other sites, and the self-serving review restriction for `LocalBusiness` and `Organization`. |
+| [Documentation updates](https://developers.google.com/search/updates) | Checked 2026-12-22. FAQ rich results stopped appearing 2026-05-07; that documentation was later removed. |
+| [Generative AI controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) and [Search Console setting](https://support.google.com/webmasters/answer/16908024) | Checked 2026-12-22. Search generative AI control, default inclusion, inheritance, and its separation from Google-Extended and training. |
 | [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) | User experience and field metrics, without treating scores as ranking guarantees. |
 | [Generative AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) | Search foundations apply; no special AI file, wording, chunk size, or schema is required. Google does not use llms.txt for ranking. |
 | [Common crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) | Googlebot versus the Google-Extended product-control token; training/grounding controls differ from Search. |
@@ -31,6 +36,16 @@ Checked **2026-10-15**. These are provider-specific requirements or guidance, no
 For another engine, use its own current documentation instead of extrapolating these controls. For social metadata, consult the consuming platform's documentation; Google Search guidance does not specify social cards.
 
 When updating: change the rule and this ledger together, retain the source's scope, and record the new check date. Source dates describe the source, not the reviewed site's editorial freshness.
+
+## Entity identity and schema evidence
+
+Checked **2026-12-22**.
+
+| Source | Status and use |
+| --- | --- |
+| [schema.org: sameAs](https://schema.org/sameAs) and [about](https://schema.org/about) | Vocabulary definitions. Identity reference versus subject matter; no ranking effect implied. |
+| [Wikipedia: conflict of interest](https://en.wikipedia.org/wiki/Wikipedia:Conflict_of_interest) | Community guideline. Strongly discourages editing for one's own or a client's interest; paid editing must be disclosed. |
+| [Ahrefs: schema and AI citations](https://ahrefs.com/blog/schema-ai-citations/) | Vendor observational study, May 2026. 1,885 pages that added JSON-LD against 4,000 matched controls over 30 days: AI Mode +2.4% and ChatGPT +2.2%, neither distinguishable from noise; AI Overviews -4.6%, unexplained. All pages already had 100+ AI Overview citations and types were pooled. |
 
 ## Agent formats and transport
 
@@ -63,3 +78,7 @@ Added conditional references because the initial workflow named agent formats an
 ## Image reuse clarification — 2026-10-16
 
 Rechecked [Open Graph structured properties](https://ogp.me/#structured) and [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata). They support image URLs and descriptive metadata without requiring a generated card. MEDIA.md now prioritizes suitable existing images and separates metadata repairs, format fallbacks, and editorial redesigns. This selection rule is an engineering heuristic; no new consumer compatibility was verified.
+
+## Structured data and entity update — 2026-12-22
+
+Added STRUCTURED-DATA.md because one bullet did not say how to choose a type, verify an identity link, or handle "entity stacking". The `@id` home, `sameAs` opening check, and rejection of interlinked thin profiles are engineering heuristics informed by the sources above. Added the Search generative AI control because Google now lists inclusion as a condition for its generative AI features. A trial audit of a live portfolio on the same date showed that identical repeated `@id` definitions should not be reported as defects, and added checks for blocked `sameAs` targets, shared names, and links lost in Markdown copies.
