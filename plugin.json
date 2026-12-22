@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "seo-a11y-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Review technical SEO, AI search access, search-facing content, and web accessibility, with evidence for each finding.",
   "author": {
     "name": "Andre Marinho",
